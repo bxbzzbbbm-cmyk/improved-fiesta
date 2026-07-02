@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PIN API Docs</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+        }
+
+        .box {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        code {
+            background: black;
+            padding: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔐 PIN Generator API Docs</h1>
+
+<div class="box">
+
+    <p><b>Endpoint:</b> <code>/api/generate-pin</code></p>
+    <p><b>Method:</b> GET</p>
+
+    <h3>Response</h3>
+    <pre>4821</pre>
+
+    <button onclick="generatePin()">Generate PIN (Axios)</button>
+
+    <h2 id="out"></h2>
+
+</div>
+
+<script>
+// ===============================
+// FAKE API ROUTER (NO BACKEND)
+// ===============================
+function fakeApi(url) {
+    return new Promise((resolve) => {
+
+        if (url === "/api/generate-pin") {
+            const pin = String(Math.floor(1000 + Math.random() * 9000));
+
+            // simulate RAW TEXT response
+            resolve({ data: pin });
+        }
+
+    });
+}
+
+// Override axios.get WITHOUT backend
+axios.get = fakeApi;
+
+// ===============================
+// API CALL
+// ===============================
+async function generatePin() {
+    try {
+        const response = await axios.get("/api/generate-pin");
+
+        const pinText = response.data;
+
+        document.getElementById("out").innerHTML =
+            "Generated PIN: <b>" + pinText + "</b>";
+
+    } catch (err) {
+        document.getElementById("out").innerHTML =
+            "Error generating PIN";
+    }
+}
+</script>
+
+</body>
+</html>
